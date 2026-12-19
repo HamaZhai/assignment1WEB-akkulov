@@ -4,14 +4,12 @@ A JSON HTTP API for managing events.
 
 ## Student information
 
-| Field | Value |
-| --- | --- |
-| Name | Аккулов Жасулан Бауыржанулы |
-| Group | SE-2538 |
-| Last digit of student ID | 5 |
-| Variant | 5 |
-| Resource | Events |
-| Base path | `/api/events` |
+- **Name** - Аккулов Жасулан Бауыржанулы
+- **Group** - SE-2538
+- **Last digit of student ID** - 5
+- **Variant** - 5
+- **Resource** - Events
+- **Base path** - `/api/events`
 
 ## Installation and start
 
@@ -35,15 +33,69 @@ BASE_URL=http://localhost:3000
 EVENT_ID=30cbb60d-1809-4766-abba-61edd46657a1
 ```
 
-| Method and path | Result | curl example |
-| --- | --- | --- |
-| `GET /` | Student and API information | `curl -i "$BASE_URL/"` |
-| `GET /api/events` | All events or an exact, case-insensitive city match | `curl -i "$BASE_URL/api/events?city=astana"` |
-| `GET /api/events/:id` | One event | `curl -i "$BASE_URL/api/events/$EVENT_ID"` |
-| `POST /api/events` | Create an event. Returns `201` and a `Location` header. | `curl -i -X POST "$BASE_URL/api/events" -H 'Content-Type: application/json' -d '{"title":"Design Meetup","city":"Astana","date":"2027-04-10","capacity":40}'` |
-| `PUT /api/events/:id` | Replace the editable fields. Omitted capacity is removed. | `curl -i -X PUT "$BASE_URL/api/events/$EVENT_ID" -H 'Content-Type: application/json' -d '{"title":"Design Meetup Revised","city":"Almaty","date":"2027-04-17"}'` |
-| `PATCH /api/events/:id` | Change the editable fields supplied in the request | `curl -i -X PATCH "$BASE_URL/api/events/$EVENT_ID" -H 'Content-Type: application/json' -d '{"capacity":55}'` |
-| `DELETE /api/events/:id` | Delete an event. Returns `204` with an empty body. | `curl -i -X DELETE "$BASE_URL/api/events/$EVENT_ID"` |
+### `GET /`
+
+Returns student and API information.
+
+```sh
+curl -i "$BASE_URL/"
+```
+
+### `GET /api/events`
+
+Lists all events. Add `city` to filter by an exact, case-insensitive match.
+
+```sh
+curl -i "$BASE_URL/api/events?city=astana"
+```
+
+### `GET /api/events/:id`
+
+Returns the event with the given ID.
+
+```sh
+curl -i "$BASE_URL/api/events/$EVENT_ID"
+```
+
+### `POST /api/events`
+
+Creates an event and returns `201` with a `Location` header.
+
+```sh
+curl -i -X POST "$BASE_URL/api/events" \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Design Meetup","city":"Astana","date":"2027-04-10","capacity":40}'
+```
+
+### `PUT /api/events/:id`
+
+Replaces the editable fields. Omit `capacity` to remove it.
+
+```sh
+curl -i -X PUT "$BASE_URL/api/events/$EVENT_ID" \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Design Meetup Revised","city":"Almaty","date":"2027-04-17"}'
+```
+
+### `PATCH /api/events/:id`
+
+Updates the fields supplied in the request.
+
+```sh
+curl -i -X PATCH "$BASE_URL/api/events/$EVENT_ID" \
+  -H 'Content-Type: application/json' \
+  -d '{"capacity":55}'
+```
+
+### `DELETE /api/events/:id`
+
+Deletes an event and returns `204` with an empty body.
+
+```sh
+curl -i -X DELETE "$BASE_URL/api/events/$EVENT_ID"
+```
+
+## Request and response format
 
 `title` and `city` must be non-empty strings. `date` must be a real calendar date in `YYYY-MM-DD` format. Optional `capacity` must be a positive integer. The server generates `id`, `createdAt`, and `updatedAt` and ignores those fields and any unrecognized fields in requests.
 
