@@ -1,0 +1,46 @@
+[
+  {
+    "id": "30cbb60d-1809-4766-abba-61edd46657a1",
+    "title": "Winter Book Fair",
+    "city": "Astana",
+    "date": "2027-01-16",
+    "capacity": 120,
+    "createdAt": "2026-12-19T09:00:00.000Z",
+    "updatedAt": "2026-12-19T09:00:00.000Z"
+  },
+  {
+    "id": "d584e0fe-ac6c-4e38-8683-fce85c4c3d68",
+    "title": "Student Robotics Meetup",
+    "city": "Astana",
+    "date": "2027-02-06",
+    "capacity": 60,
+    "createdAt": "2026-12-19T09:00:00.000Z",
+    "updatedAt": "2026-12-19T09:00:00.000Z"
+  },
+  {
+    "id": "ea658073-d971-42fd-9039-19fbcc4ffdd5",
+    "title": "Mountain Photography Walk",
+    "city": "Almaty",
+    "date": "2027-02-13",
+    "capacity": 25,
+    "createdAt": "2026-12-19T09:00:00.000Z",
+    "updatedAt": "2026-12-19T09:00:00.000Z"
+  },
+  {
+    "id": "7cede703-0d38-4517-9e40-5b04eb0808e5",
+    "title": "Community Film Screening",
+    "city": "Shymkent",
+    "date": "2027-03-05",
+    "capacity": 90,
+    "createdAt": "2026-12-19T09:00:00.000Z",
+    "updatedAt": "2026-12-19T09:00:00.000Z"
+  },
+  {
+    "id": "549cd451-b504-4f29-aa02-d9678c619b97",
+    "title": "Spring Art Market",
+    "city": "Karaganda",
+    "date": "2027-03-20",
+    "createdAt": "2026-12-19T09:00:00.000Z",
+    "updatedAt": "2026-12-19T09:00:00.000Z"
+  }
+]
